@@ -106,8 +106,36 @@ void Game::Update()
 
     moleTimer++;
 
-    // 約3秒ごとにモグラ出現
-    if (moleTimer >= 180)
+    // =========================
+ // モグラ出現速度
+ // =========================
+
+    int spawnInterval;
+
+    // 残り時間から経過時間を計算
+    int elapsedTime = 120 - (gameTimer / 60);
+
+    // 30秒ごとに出現速度アップ
+    if (elapsedTime < 30)
+    {
+        spawnInterval = 180;   // 3秒
+    }
+    else if (elapsedTime < 60)
+    {
+        spawnInterval = 150;   // 2.5秒
+    }
+    else if (elapsedTime < 90)
+    {
+        spawnInterval = 120;    // 2秒
+    }
+    else
+    {
+        spawnInterval = 90;    // 1.5秒
+    }
+
+    moleTimer++;
+
+    if (moleTimer >= spawnInterval)
     {
         moleTimer = 0;
 

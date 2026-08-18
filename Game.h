@@ -30,6 +30,6 @@ private:
     int moleTimer = 0;
     int attackTimer = 0;
 
-    int gameTimer = 60 * 60;  // 100•b
+    int gameTimer = 120 * 60;  // 120•b
     bool gameOver = false;
 };
